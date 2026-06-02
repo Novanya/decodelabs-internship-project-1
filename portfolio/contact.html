@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyPortfolio - Contact</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <a class="logo" href="index.html">MyPortfolio</a>
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <ul id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="page-banner">
+      <h1>Contact Me</h1>
+      <p>I'd love to hear from you!</p>
+    </div>
+
+    <div class="contact-form">
+      <h2>Send a Message</h2>
+      <input type="text" id="name" placeholder="Your Name" />
+      <input type="email" id="email" placeholder="Your Email" />
+      <input type="text" id="subject" placeholder="Subject" />
+      <textarea id="message" placeholder="Your Message"></textarea>
+      <button onclick="submitForm()">Send Message</button>
+      <p
+        id="successMsg"
+        style="
+          display: none;
+          color: green;
+          text-align: center;
+          margin-top: 15px;
+          font-size: 15px;
+        "
+      >
+        ✅ Message sent! Thank you, I'll get back to you soon.
+      </p>
+    </div>
+
+    <div class="section" style="text-align: center; padding-top: 0">
+      <h2>Or Reach Me At</h2>
+      <p style="margin-top: 10px">📧 ****@example.com</p>
+      <p>Colombo, Sri lanka</p>
+      <p>www.myportfolio.com</p>
+    </div>
+
+    <footer>
+      <p>© 2026 MyPortfolio — Built with HTML, CSS & JavaScript</p>
+    </footer>
+
+    <script src="nav.js"></script>
+    <script>
+      function submitForm() {
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        if (name === "" || email === "" || message === "") {
+          alert("Please fill in all required fields.");
+          return;
+        }
+
+        document.getElementById("successMsg").style.display = "block";
+
+        // Clear the form
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("subject").value = "";
+        document.getElementById("message").value = "";
+      }
+    </script>
+  </body>
+</html>
